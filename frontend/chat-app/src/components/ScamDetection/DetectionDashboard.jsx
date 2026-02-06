@@ -78,7 +78,7 @@ function DetectionDashboard() {
   return (
     <div style={styles.container}>
       <div style={styles.header}>
-        <h2>🔍 AI-Powered Spam Detection</h2>
+        <h2 style={{ margin: '0 0 10px 0', fontSize: '32px', fontWeight: '700' }}>🔍 AI-Powered Spam Detection</h2>
         <p style={styles.description}>
           Advanced machine learning technology to identify and protect against malicious content and scam attempts.
         </p>
@@ -114,6 +114,14 @@ function DetectionDashboard() {
             onDrop={handleDrop}
             onDragOver={(e) => e.preventDefault()}
             onClick={() => document.getElementById('fileInput').click()}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = '#667eea';
+              e.currentTarget.style.backgroundColor = '#f0f4ff';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = '#d0d0d0';
+              e.currentTarget.style.backgroundColor = '#fafafa';
+            }}
           >
             <input
               id="fileInput"
@@ -159,58 +167,83 @@ function DetectionDashboard() {
 
 const styles = {
   container: {
-    maxWidth: '800px',
+    maxWidth: '900px',
     margin: '0 auto',
-    padding: '20px'
+    padding: '30px 20px'
   },
   header: {
     textAlign: 'center',
-    marginBottom: '30px'
+    marginBottom: '40px',
+    padding: '30px',
+    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+    borderRadius: '16px',
+    color: 'white',
+    boxShadow: '0 10px 40px rgba(102,126,234,0.3)'
   },
   description: {
-    color: '#666',
-    fontSize: '14px',
-    margin: '10px 0'
+    color: 'rgba(255,255,255,0.95)',
+    fontSize: '15px',
+    margin: '15px 0 0 0',
+    lineHeight: '1.6'
   },
   toggleContainer: {
     display: 'flex',
-    gap: '10px',
-    marginBottom: '20px',
-    justifyContent: 'center'
+    gap: '15px',
+    marginBottom: '30px',
+    justifyContent: 'center',
+    padding: '8px',
+    background: 'white',
+    borderRadius: '12px',
+    boxShadow: '0 4px 20px rgba(0,0,0,0.08)'
   },
   toggleBtn: {
-    padding: '10px 20px',
-    border: '2px solid #dee2e6',
-    backgroundColor: 'white',
-    borderRadius: '6px',
+    padding: '14px 32px',
+    border: '2px solid transparent',
+    backgroundColor: 'transparent',
+    borderRadius: '10px',
     cursor: 'pointer',
-    transition: 'all 0.2s'
+    transition: 'all 0.3s',
+    fontSize: '15px',
+    fontWeight: '600',
+    color: '#666'
   },
   activeToggle: {
-    backgroundColor: '#007bff',
+    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
     color: 'white',
-    borderColor: '#007bff'
+    boxShadow: '0 4px 15px rgba(102,126,234,0.4)',
+    transform: 'translateY(-2px)'
   },
   inputSection: {
-    marginBottom: '20px'
+    marginBottom: '25px',
+    background: 'white',
+    padding: '25px',
+    borderRadius: '12px',
+    boxShadow: '0 4px 20px rgba(0,0,0,0.08)'
   },
   textarea: {
     width: '100%',
-    padding: '12px',
-    border: '2px solid #dee2e6',
-    borderRadius: '6px',
-    fontSize: '14px',
+    padding: '16px',
+    border: '2px solid #e0e0e0',
+    borderRadius: '10px',
+    fontSize: '15px',
     resize: 'vertical',
-    fontFamily: 'inherit'
+    fontFamily: 'inherit',
+    transition: 'border-color 0.3s',
+    outline: 'none',
+    boxSizing: 'border-box'
   },
   dropZone: {
-    border: '2px dashed #dee2e6',
-    borderRadius: '6px',
-    padding: '40px',
+    border: '3px dashed #d0d0d0',
+    borderRadius: '12px',
+    padding: '50px 40px',
     textAlign: 'center',
     cursor: 'pointer',
-    transition: 'border-color 0.2s',
-    backgroundColor: '#f8f9fa'
+    transition: 'all 0.3s',
+    backgroundColor: '#fafafa',
+    minHeight: '200px',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center'
   },
   hiddenInput: {
     display: 'none'
@@ -219,44 +252,56 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: '10px'
+    gap: '15px',
+    padding: '20px',
+    background: 'linear-gradient(135deg, #e0f7fa 0%, #e1bee7 100%)',
+    borderRadius: '10px'
   },
   removeBtn: {
-    background: '#dc3545',
+    background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
     color: 'white',
     border: 'none',
     borderRadius: '50%',
-    width: '20px',
-    height: '20px',
+    width: '28px',
+    height: '28px',
     cursor: 'pointer',
-    fontSize: '12px'
+    fontSize: '14px',
+    fontWeight: 'bold',
+    transition: 'transform 0.2s',
+    boxShadow: '0 4px 12px rgba(245,87,108,0.3)'
   },
   dropText: {
     color: '#666'
   },
   dropSubtext: {
-    fontSize: '12px',
+    fontSize: '13px',
     color: '#999',
-    margin: '5px 0 0 0'
+    margin: '8px 0 0 0'
   },
   error: {
-    backgroundColor: '#f8d7da',
-    color: '#721c24',
-    padding: '10px',
-    borderRadius: '4px',
-    marginBottom: '10px',
-    border: '1px solid #f5c6cb'
+    backgroundColor: '#ffe5e5',
+    color: '#c62828',
+    padding: '14px 18px',
+    borderRadius: '10px',
+    marginBottom: '15px',
+    border: '1px solid #ffcdd2',
+    fontSize: '14px',
+    fontWeight: '500'
   },
   analyzeBtn: {
     width: '100%',
-    padding: '12px',
-    backgroundColor: '#28a745',
+    padding: '16px',
+    background: 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)',
     color: 'white',
     border: 'none',
-    borderRadius: '6px',
-    fontSize: '16px',
+    borderRadius: '12px',
+    fontSize: '17px',
+    fontWeight: '700',
     cursor: 'pointer',
-    transition: 'background-color 0.2s'
+    transition: 'all 0.3s',
+    boxShadow: '0 6px 20px rgba(17,153,142,0.4)',
+    textTransform: 'uppercase',
+    letterSpacing: '0.5px'
   }
 };
 

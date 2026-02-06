@@ -69,7 +69,7 @@ function SecureMessenger() {
   return (
     <div style={styles.container}>
       <div style={styles.header}>
-        <h2>Secure Messenger</h2>
+        <h2 style={{ margin: 0, background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', fontSize: '28px', fontWeight: '700' }}>🔒 Secure Messenger</h2>
         <div style={styles.headerRight}>
           <NotificationIcon />
           <button onClick={() => navigate('/home')} style={styles.backBtn}>Back to Home</button>
@@ -107,9 +107,22 @@ function SecureMessenger() {
                   key={index}
                   style={{
                     ...styles.contactItem,
-                    backgroundColor: selectedUser?.username === contact.username ? '#e3f2fd' : 'white'
+                    backgroundColor: selectedUser?.username === contact.username ? 'linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%)' : 'white',
+                    borderLeft: selectedUser?.username === contact.username ? '4px solid #667eea' : '4px solid transparent'
                   }}
                   onClick={() => handleSelectContact(contact.username)}
+                  onMouseEnter={(e) => {
+                    if (selectedUser?.username !== contact.username) {
+                      e.currentTarget.style.backgroundColor = '#f8f9fa';
+                      e.currentTarget.style.transform = 'translateX(5px)';
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (selectedUser?.username !== contact.username) {
+                      e.currentTarget.style.backgroundColor = 'white';
+                      e.currentTarget.style.transform = 'translateX(0)';
+                    }
+                  }}
                 >
                   <div style={styles.contactInfo}>
                     <div style={styles.contactHeader}>
@@ -159,28 +172,155 @@ function SecureMessenger() {
 }
 
 const styles = {
-  container: { padding: '10px', backgroundColor: '#f0f0f0', minHeight: '100vh' },
-  header: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px', flexWrap: 'wrap', gap: '10px' },
-  headerRight: { display: 'flex', alignItems: 'center', gap: '10px' },
-  backBtn: { padding: '8px 16px', backgroundColor: '#6c757d', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '14px' },
-  mainContainer: { display: 'flex', gap: '15px', height: 'calc(100vh - 100px)', flexWrap: 'wrap' },
-  sidebar: { minWidth: '280px', flex: '0 0 300px', backgroundColor: 'white', borderRadius: '8px', padding: '15px', boxShadow: '0 2px 10px rgba(0,0,0,0.1)', display: 'flex', flexDirection: 'column' },
-  sidebarTitle: { marginTop: 0, marginBottom: '12px', borderBottom: '2px solid #007bff', paddingBottom: '8px', fontSize: '18px' },
-  searchContainer: { display: 'flex', gap: '5px', marginBottom: '12px' },
-  searchInput: { flex: 1, padding: '8px', border: '1px solid #ddd', borderRadius: '4px', fontSize: '14px' },
-  searchBtn: { padding: '8px 12px', backgroundColor: '#007bff', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '14px' },
-  error: { color: 'red', fontSize: '12px', marginBottom: '8px' },
-  contactsList: { flex: 1, overflowY: 'auto' },
-  contactItem: { padding: '10px', borderBottom: '1px solid #eee', cursor: 'pointer', transition: 'background-color 0.2s', borderRadius: '4px', marginBottom: '3px' },
-  contactInfo: { display: 'flex', flexDirection: 'column', gap: '4px' },
+  container: { 
+    padding: '20px', 
+    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', 
+    minHeight: '100vh' 
+  },
+  header: { 
+    display: 'flex', 
+    justifyContent: 'space-between', 
+    alignItems: 'center', 
+    marginBottom: '20px', 
+    padding: '20px', 
+    background: 'rgba(255,255,255,0.95)', 
+    borderRadius: '12px', 
+    boxShadow: '0 4px 20px rgba(0,0,0,0.15)' 
+  },
+  headerRight: { display: 'flex', alignItems: 'center', gap: '15px' },
+  backBtn: { 
+    padding: '10px 20px', 
+    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', 
+    color: 'white', 
+    border: 'none', 
+    borderRadius: '8px', 
+    cursor: 'pointer', 
+    fontSize: '14px', 
+    fontWeight: '600',
+    transition: 'transform 0.2s, box-shadow 0.2s',
+    boxShadow: '0 4px 15px rgba(102,126,234,0.4)'
+  },
+  mainContainer: { 
+    display: 'flex', 
+    gap: '20px', 
+    height: 'calc(100vh - 140px)' 
+  },
+  sidebar: { 
+    width: '340px', 
+    background: 'rgba(255,255,255,0.95)', 
+    borderRadius: '12px', 
+    padding: '20px', 
+    boxShadow: '0 8px 32px rgba(0,0,0,0.1)', 
+    display: 'flex', 
+    flexDirection: 'column',
+    backdropFilter: 'blur(10px)'
+  },
+  sidebarTitle: { 
+    marginTop: 0, 
+    marginBottom: '20px', 
+    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+    WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+    fontSize: '24px',
+    fontWeight: '700'
+  },
+  searchContainer: { 
+    display: 'flex', 
+    gap: '8px', 
+    marginBottom: '20px' 
+  },
+  searchInput: { 
+    flex: 1, 
+    padding: '12px 16px', 
+    border: '2px solid #e0e0e0', 
+    borderRadius: '10px', 
+    fontSize: '14px',
+    transition: 'border-color 0.3s',
+    outline: 'none'
+  },
+  searchBtn: { 
+    padding: '12px 20px', 
+    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', 
+    color: 'white', 
+    border: 'none', 
+    borderRadius: '10px', 
+    cursor: 'pointer', 
+    fontSize: '16px',
+    transition: 'transform 0.2s',
+    boxShadow: '0 4px 15px rgba(102,126,234,0.4)'
+  },
+  error: { 
+    color: '#e74c3c', 
+    fontSize: '13px', 
+    marginBottom: '10px',
+    padding: '8px 12px',
+    background: '#ffe5e5',
+    borderRadius: '6px'
+  },
+  contactsList: { 
+    flex: 1, 
+    overflowY: 'auto',
+    paddingRight: '5px'
+  },
+  contactItem: { 
+    padding: '14px', 
+    cursor: 'pointer', 
+    transition: 'all 0.3s', 
+    borderRadius: '10px', 
+    marginBottom: '8px',
+    border: '1px solid #f0f0f0',
+    background: 'white'
+  },
+  contactInfo: { display: 'flex', flexDirection: 'column', gap: '6px' },
   contactHeader: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
-  unreadBadge: { backgroundColor: '#dc3545', color: 'white', borderRadius: '50%', padding: '2px 6px', fontSize: '11px', fontWeight: 'bold', minWidth: '18px', textAlign: 'center' },
-  lastMessage: { margin: 0, fontSize: '12px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
-  noChats: { textAlign: 'center', color: '#999', fontSize: '13px', marginTop: '15px' },
-  chatArea: { flex: 1, minWidth: '300px', backgroundColor: 'white', borderRadius: '8px', padding: '15px', boxShadow: '0 2px 10px rgba(0,0,0,0.1)' },
+  unreadBadge: { 
+    background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)', 
+    color: 'white', 
+    borderRadius: '12px', 
+    padding: '4px 10px', 
+    fontSize: '11px', 
+    fontWeight: 'bold',
+    boxShadow: '0 2px 8px rgba(245,87,108,0.4)'
+  },
+  lastMessage: { 
+    margin: 0, 
+    fontSize: '13px', 
+    overflow: 'hidden', 
+    textOverflow: 'ellipsis', 
+    whiteSpace: 'nowrap',
+    color: '#666'
+  },
+  noChats: { 
+    textAlign: 'center', 
+    color: '#999', 
+    fontSize: '14px', 
+    marginTop: '40px',
+    padding: '20px'
+  },
+  chatArea: { 
+    flex: 1, 
+    background: 'rgba(255,255,255,0.95)', 
+    borderRadius: '12px', 
+    padding: '20px', 
+    boxShadow: '0 8px 32px rgba(0,0,0,0.1)',
+    backdropFilter: 'blur(10px)'
+  },
   chatContainer: { height: '100%', display: 'flex', flexDirection: 'column' },
-  userInfo: { borderBottom: '1px solid #ddd', paddingBottom: '8px', marginBottom: '15px' },
-  emptyState: { display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', color: '#999', textAlign: 'center' }
+  userInfo: { 
+    borderBottom: '2px solid #f0f0f0', 
+    paddingBottom: '15px', 
+    marginBottom: '20px' 
+  },
+  emptyState: { 
+    display: 'flex', 
+    flexDirection: 'column', 
+    alignItems: 'center', 
+    justifyContent: 'center', 
+    height: '100%', 
+    color: '#999', 
+    textAlign: 'center',
+    gap: '10px'
+  }
 };
 
 export default SecureMessenger;
